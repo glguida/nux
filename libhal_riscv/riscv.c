@@ -95,7 +95,7 @@ hal_cpu_idle (void)
 
   /* If IPI is pending, manually enable SI. */
   if (nmiemul_ipi_pending ())
-    asm volatile ("csrsi sip, %0"::"K" (SIP_SSIP));
+    asm volatile ("csrsi sip, %0"::"K" (SIP_SSIP):"memory");
 
   while (1)
     {
