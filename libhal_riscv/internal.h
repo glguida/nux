@@ -201,7 +201,7 @@ riscv_satp (void)
 static inline void
 riscv_invlpg (unsigned long va, bool no_svvptc_only)
 {
-  asm volatile ("sfence.vma x0, %0\n"::"r" (va));
+  asm volatile ("sfence.vma x0, %0\n"::"r" (va) : "memory");
 }
 
 static inline void
