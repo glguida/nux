@@ -338,5 +338,5 @@ md_entry (arch_t arch, vaddr_t pt, vaddr_t entry)
      "sfence.vma x0, x0\n"
      "jalr x0, t1, 0\n"
      "__rv64_tend:\n"::"r" (tramp_satp), "r" (entry), "r" (satp):"t0", "t1",
-     "a0");
+     "a0", "memory");
 }
