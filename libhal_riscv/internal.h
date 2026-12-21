@@ -44,7 +44,7 @@ static inline unsigned long
 riscv_sstatus_cli (void)
 {
   unsigned long old;
-  asm volatile ("csrrci %0, sstatus, %1\n":"=r" (old):"K" (SSTATUS_SIE));
+  asm volatile ("csrrci %0, sstatus, %1\n":"=r" (old):"K" (SSTATUS_SIE):"memory");
   return old;
 }
 
@@ -52,7 +52,7 @@ static inline unsigned long
 riscv_sstatus_sti (void)
 {
   unsigned long old;
-  asm volatile ("csrrsi %0, sstatus, %1\n":"=r" (old):"K" (SSTATUS_SIE));
+  asm volatile ("csrrsi %0, sstatus, %1\n":"=r" (old):"K" (SSTATUS_SIE):"memory");
   return old;
 }
 
@@ -60,7 +60,7 @@ static inline unsigned long
 riscv_sie_kernel (void)
 {
   unsigned long old;
-  asm volatile ("csrrw %0, sie, %1\n":"=r" (old):"r" (SIE_KERNEL));
+  asm volatile ("csrrw %0, sie, %1\n":"=r" (old):"r" (SIE_KERNEL):"memory");
   return old;
 }
 
@@ -68,14 +68,14 @@ static inline unsigned long
 riscv_sie_user (void)
 {
   unsigned long old;
-  asm volatile ("csrrw %0, sie, %1\n":"=r" (old):"r" (SIE_USER));
+  asm volatile ("csrrw %0, sie, %1\n":"=r" (old):"r" (SIE_USER):"memory");
   return old;
 }
 
 static inline void
 riscv_sip_siclear (void)
 {
-  asm volatile ("csrci sip, %0\n"::"K" (SIP_SSIP));
+  asm volatile ("csrci sip, %0\n"::"K" (SIP_SSIP):"memory");
 }
 #endif
 
